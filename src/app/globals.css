@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+:root {
+  /* Official Uttarakhand Government Branding Tokens */
+  --gov-navy: #112169;
+  --gov-navy-dark: #0b1648;
+  --gov-crimson: #c8102e;
+  --gov-crimson-soft: #fdf2f4;
+  --gov-bg-light: #eef2fb;
+  --gov-bg-secondary: #e4eaf8;
+  --gov-white: #ffffff;
+  --gov-border: #c2cee8;
+  --gov-saffron: #d97706;
+  --gov-green: #15803d;
+  --text-primary: #0f172a;
+  --text-muted: #475569;
+  --font-stack: "Inter", "Noto Sans Devanagari", "Nirmala UI", "Mangal", system-ui, -apple-system, sans-serif;
+}
+
+@theme inline {
+  --color-gov-navy: var(--gov-navy);
+  --color-gov-navy-dark: var(--gov-navy-dark);
+  --color-gov-crimson: var(--gov-crimson);
+  --color-gov-bg-light: var(--gov-bg-light);
+  --color-gov-bg-secondary: var(--gov-bg-secondary);
+  --color-gov-saffron: var(--gov-saffron);
+  --color-gov-green: var(--gov-green);
+  --font-sans: var(--font-stack);
+}
+
+html,
+body {
+  background-color: var(--gov-bg-light);
+  color: var(--text-primary);
+  font-family: var(--font-stack);
+  -webkit-font-smoothing: antialiased;
+}
+
+:lang(hi) {
+  line-height: 1.6;
+}
+
+/* Custom royal-navy scrollbar matching Uttarakhand Govt identity */
+.gov-scroll::-webkit-scrollbar,
+.maroon-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.gov-scroll::-webkit-scrollbar-track,
+.maroon-scroll::-webkit-scrollbar-track {
+  background: var(--gov-bg-light);
+}
+.gov-scroll::-webkit-scrollbar-thumb,
+.maroon-scroll::-webkit-scrollbar-thumb {
+  background: var(--gov-navy);
+  border-radius: 99px;
+}
+
+/* GIGW High-Contrast Accessibility Mode */
+html.high-contrast {
+  filter: contrast(1.22);
+}
+
+html.high-contrast body {
+  background-color: var(--gov-white);
+}
+
+html.high-contrast a:focus-visible,
+html.high-contrast button:focus-visible {
+  outline: 3px solid var(--gov-crimson);
+  outline-offset: 2px;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: var(--gov-white);
+  }
+}
