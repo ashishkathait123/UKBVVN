@@ -72,6 +72,62 @@ export default function HomePage() {
         </div>
       </div>
 
+      {/* 2b. Official State Leadership Section (CM & Social Welfare Minister) */}
+      <section className="mx-auto max-w-7xl px-4 pt-8">
+        <div className="rounded-sm border border-[#c2cee8] border-t-4 border-t-[#c8102e] bg-white p-5 shadow-xs sm:p-6">
+          <h2 className="mb-5 border-b border-[#d4dceb] pb-2 text-center text-base font-extrabold uppercase tracking-wide text-[#112169] sm:text-left sm:text-lg">
+            {locale === "hi" ? "माननीय नेतृत्व — उत्तराखण्ड शासन" : "Hon'ble Leadership — Government of Uttarakhand"}
+          </h2>
+          <div className="grid gap-6 sm:grid-cols-2 lg:mx-auto lg:max-w-4xl">
+            {/* Hon'ble Chief Minister */}
+            <div className="flex flex-col items-center gap-4 rounded-sm border border-[#c2cee8] bg-[#eef2fb]/60 p-4 text-center sm:flex-row sm:text-left">
+              <div className="h-32 w-28 shrink-0 overflow-hidden rounded-sm border-2 border-[#112169] bg-white shadow-xs">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/leadership/cm-uttarakhand.jpg"
+                  alt={locale === "hi" ? "श्री पुष्कर सिंह धामी, माननीय मुख्यमंत्री, उत्तराखण्ड" : "Shri Pushkar Singh Dhami, Hon'ble Chief Minister, Uttarakhand"}
+                  className="h-[118%] w-full max-w-none object-cover object-top"
+                />
+              </div>
+              <div>
+                <span className="inline-block rounded-sm bg-[#c8102e] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
+                  {locale === "hi" ? "माननीय मुख्यमंत्री" : "Hon'ble Chief Minister"}
+                </span>
+                <h3 className="mt-2 text-base font-extrabold text-[#112169]">
+                  {locale === "hi" ? "श्री पुष्कर सिंह धामी" : "Shri Pushkar Singh Dhami"}
+                </h3>
+                <p className="mt-0.5 text-xs font-medium text-slate-700">
+                  {locale === "hi" ? "माननीय मुख्यमंत्री, उत्तराखण्ड" : "Chief Minister, Uttarakhand"}
+                </p>
+              </div>
+            </div>
+
+            {/* Hon'ble Minister, Social Welfare Department */}
+            <div className="flex flex-col items-center gap-4 rounded-sm border border-[#c2cee8] bg-[#eef2fb]/60 p-4 text-center sm:flex-row sm:text-left">
+              <div className="h-32 w-28 shrink-0 overflow-hidden rounded-sm border-2 border-[#112169] bg-white shadow-xs">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/leadership/minister-social-welfare.jpg"
+                  alt={locale === "hi" ? "श्री खजान दास, माननीय मंत्री, समाज कल्याण विभाग, उत्तराखण्ड" : "Shri Khajan Das, Hon'ble Minister, Social Welfare Department, Uttarakhand"}
+                  className="h-[116%] w-full max-w-none object-cover object-top"
+                />
+              </div>
+              <div>
+                <span className="inline-block rounded-sm bg-[#112169] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
+                  {locale === "hi" ? "माननीय मंत्री" : "Hon'ble Minister"}
+                </span>
+                <h3 className="mt-2 text-base font-extrabold text-[#112169]">
+                  {locale === "hi" ? "श्री खजान दास" : "Shri Khajan Das"}
+                </h3>
+                <p className="mt-0.5 text-xs font-medium text-slate-700">
+                  {locale === "hi" ? "समाज कल्याण विभाग, उत्तराखण्ड" : "Social Welfare Department, Uttarakhand"}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* 3. MSME Screenshot-2 Signature Three-Column Institutional Section */}
       <section className="mx-auto max-w-7xl px-4 py-10">
         <div className="grid gap-8 lg:grid-cols-12">
