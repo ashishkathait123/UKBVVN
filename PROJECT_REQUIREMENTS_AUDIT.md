@@ -109,3 +109,13 @@ Additional states supported: `budget_hold`, `withdrawn`, `duplicate_flagged`.
 8. **Rural-only BDO gate:** Must be configurable per scheme, not universal.
 9. **Historical 2024 training notice:** Deadlines (July 2024) and bank account details must NOT be reused as active.
 10. **Existing software `ubvvn.in`:** Needs technical audit/migration discovery prior to production.
+
+---
+
+## 9. Department Clarification Addendum (Serial Numbers 14–19)
+
+- **Confirmed user distribution:** `26` District users (`13 × 2`), `95` Block Assistant Social Welfare users, `10` Corporation HQ users *(subject to change)* = **`131` planned admin accounts**; **`~2,000` estimated annual applicants** (separate from admin accounts).
+- **Historical migration target:** Approximately **`50,000` individual records (2001–2026)** to be cleaned, mapped, and migrated (demonstrated via dry-run UI at `/admin/data-migration`; NOT actually migrated in prototype).
+- **Integrations confirmed for production:** SMS/email alerts, acknowledgement numbers, secure uploads, tracking, **payment gateway**, and **bank host-to-host (H2H)** loan disbursement integrations.
+- **Security & hosting confirmed:** **CERT-In empanelled audit**, remediation, and **Safe to Host** certification; **Hybrid deployment model (GeM bid) with ITDA deployment**.
+- See [CLARIFICATION_14_19_IMPLEMENTATION_GAP_ANALYSIS.md](docs/department-clarifications/CLARIFICATION_14_19_IMPLEMENTATION_GAP_ANALYSIS.md).

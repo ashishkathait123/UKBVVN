@@ -43,6 +43,7 @@ const ALL_STATIC_ROUTES = [
   "/admin/schemes",
   "/admin/masters",
   "/admin/audit",
+  "/admin/data-migration",
   "/admin/settings",
 ];
 
@@ -172,5 +173,32 @@ test.describe("UKBVVN Phase 4 E2E Suite", () => {
     const overflowForm = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
     expect(overflowForm).toBe(false);
     await captureScreenshot(page, "15-mobile-applicant-form.png", true);
+  });
+
+  test("Clarifications 14-19: data-migration, capacity baseline, templates & PG/H2H status", async ({ page }) => {
+    await page.goto("/");
+    await switchDemoRole(page, "super_admin");
+
+    // 1. Admin capacity baseline
+    await page.goto("/admin");
+    await expect(page.getByText(/13×2|26/).first()).toBeVisible();
+    await expect(page.getByText(/95/).first()).toBeVisible();
+
+    // 2. Data migration demo module (mapping, validation, duplicate, dry-run)
+    await page.goto("/admin/data-migration");
+    await expect(page.getByText(/LEG-2004-001/).first()).toBeVisible();
+    await expect(page.getByText(/duplicate/i).first()).toBeVisible();
+    await page.getByRole("button", { name: /Dry-Run|ड्राई-रन/i }).click();
+    await expect(page.getByText(/BATCH-DEMO-002/).first()).toBeVisible();
+
+    // 3. Bilingual notification templates preview
+    await page.goto("/applicant/notifications");
+    await page.getByRole("button", { name: /Preview Templates|टेम्पलेट देखें/i }).click();
+    await expect(page.getByText(/sms_mock/i).first()).toBeVisible();
+
+    // 4. Simulated Payment Gateway & Bank H2H status panel
+    await page.goto("/finance/disbursements");
+    await expect(page.getByText(/PG-DEMO-XXXX-2026/).first()).toBeVisible();
+    await expect(page.getByText(/UTR-DEMO-XXXX/).first()).toBeVisible();
   });
 });

@@ -102,6 +102,7 @@
     "schemeConfig": "Schemes & Form Config",
     "masters": "Master Data",
     "auditLogs": "Audit Logs",
+    "dataMigration": "Data Migration Demo",
     "settings": "System Settings"
   },
   "statuses": {

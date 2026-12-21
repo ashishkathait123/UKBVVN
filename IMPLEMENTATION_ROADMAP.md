@@ -73,5 +73,6 @@ This roadmap governs the frontend-only prototype implementation using Next.js 16
 /admin/schemes                     Scheme & Versioned Form Configuration
 /admin/masters                     Districts, Officers, Banks & Notices
 /admin/audit                       Immutable Audit Log Viewer (Auditor read-only)
+/admin/data-migration              Legacy Data Migration Dry-Run Demo (2001–2026)
 /admin/settings                    System Settings & Demo Data Reset
 ```

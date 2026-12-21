@@ -102,6 +102,7 @@
     "schemeConfig": "योजना एवं फ़ॉर्म विन्यास",
     "masters": "मास्टर डेटा",
     "auditLogs": "ऑडिट लॉग",
+    "dataMigration": "डेटा माइग्रेशन डेमो",
     "settings": "सिस्टम सेटिंग्स"
   },
   "statuses": {

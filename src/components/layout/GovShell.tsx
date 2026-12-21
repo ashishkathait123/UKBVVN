@@ -134,6 +134,7 @@ export function GovShell({
             { href: "/admin/schemes", labelKey: "schemeConfig", icon: <FileText className="h-4 w-4" /> },
             { href: "/admin/masters", labelKey: "masters", icon: <Building2 className="h-4 w-4" /> },
             { href: "/admin/audit", labelKey: "auditLogs", icon: <ScrollText className="h-4 w-4" /> },
+            { href: "/admin/data-migration", labelKey: "dataMigration", icon: <Landmark className="h-4 w-4" /> },
             { href: "/admin/settings", labelKey: "settings", icon: <Settings className="h-4 w-4" /> },
           ],
   };
@@ -170,6 +171,7 @@ export function GovShell({
     users: dict.nav.usersRoles,
     masters: dict.nav.masters,
     audit: dict.nav.auditLogs,
+    "data-migration": dict.nav.dataMigration,
     settings: dict.nav.settings,
     about: dict.nav.about,
     eligibility: dict.nav.eligibility,

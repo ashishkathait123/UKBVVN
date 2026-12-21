@@ -8,7 +8,7 @@ export default defineConfig({
   workers: 1,
   reporter: [["list"], ["html", { open: "never", outputFolder: "docs/qa/playwright-report" }]],
   use: {
-    baseURL: "http://localhost:3000",
+    baseURL: process.env.PW_BASE_URL || "http://localhost:3000",
     trace: "retain-on-failure",
     screenshot: "only-on-failure",
     // Prefer local Chrome if cached Chromium revision differs

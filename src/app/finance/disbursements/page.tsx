@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Landmark, ShieldAlert } from "lucide-react";
 import { toast } from "sonner";
 import { GovShell } from "@/components/layout/GovShell";
 import { Badge, Button, Card, Input, PageHeader, Select } from "@/components/ui/primitives";
@@ -41,7 +42,49 @@ export default function DisbursementsPage() {
 
   return (
     <GovShell mode="finance">
-      <PageHeader title={dict.nav.disbursements} />
+      <PageHeader
+        title={dict.nav.disbursements}
+        subtitle={
+          locale === "hi"
+            ? "भुगतान गेटवे एवं बैंक Host-to-Host (H2H) संवितरण सिमुलेशन — कोई वास्तविक लेनदेन जुड़ा नहीं है।"
+            : "Payment Gateway & Bank Host-to-Host (H2H) disbursement simulation — no live transactions connected."
+        }
+      />
+
+      {/* Simulated Payment Gateway & Bank H2H Status Banner (Clarifications 14–19) */}
+      <Card className="mb-6 border-l-4 border-l-[#c8102e] p-4">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <h2 className="flex items-center gap-2 text-sm font-bold text-[#112169]">
+            <Landmark className="h-4 w-4" />
+            {locale === "hi" ? "भुगतान गेटवे एवं बैंक H2H एकीकरण स्थिति" : "Payment Gateway & Bank H2H Integration Status"}
+          </h2>
+          <Badge variant="amber">{dict.common.simulated}</Badge>
+        </div>
+        <div className="grid gap-3 text-xs sm:grid-cols-2 lg:grid-cols-4">
+          <div className="rounded bg-[#eef2fb] p-3">
+            <div className="text-slate-500">{locale === "hi" ? "पेमेंट गेटवे स्थिति" : "Payment Gateway Status"}</div>
+            <div className="mt-1 font-bold text-amber-800">{locale === "hi" ? "सिम्युलेटेड (Mock Sandbox)" : "Simulated (Mock Sandbox)"}</div>
+          </div>
+          <div className="rounded bg-[#eef2fb] p-3">
+            <div className="text-slate-500">{locale === "hi" ? "पेमेंट संदर्भ (प्लेसहोल्डर)" : "Payment Ref Placeholder"}</div>
+            <div className="mt-1 font-mono font-semibold text-[#112169]">PG-DEMO-XXXX-2026</div>
+          </div>
+          <div className="rounded bg-[#eef2fb] p-3">
+            <div className="text-slate-500">{locale === "hi" ? "बैंक H2H चैनल" : "Bank H2H Channel"}</div>
+            <div className="mt-1 font-bold text-amber-800">{locale === "hi" ? "एकीकरण लंबित (मैन्युअल फ़ॉलबैक)" : "Pending MoU / API (Manual Fallback)"}</div>
+          </div>
+          <div className="rounded bg-[#eef2fb] p-3">
+            <div className="text-slate-500">{locale === "hi" ? "बैंक लेनदेन / UTR" : "Bank Txn / UTR"}</div>
+            <div className="mt-1 font-mono font-semibold text-[#112169]">UTR-DEMO-XXXX</div>
+          </div>
+        </div>
+        <p className="mt-2.5 flex items-center gap-1.5 text-[11px] text-slate-500">
+          <ShieldAlert className="h-3.5 w-3.5 shrink-0 text-amber-700" />
+          {locale === "hi"
+            ? "प्रत्यक्ष भुगतान गेटवे व बैंक H2H एकीकरण विभागीय MoU, API स्पेसिफिकेशन और सैंडबॉक्स प्रमाणपत्र मिलने के बाद ही बैकएंड में जोड़ा जाएगा।"
+            : "Live payment gateway and bank H2H APIs require departmental MoU, signed API specs, and sandbox credentials during backend implementation."}
+        </p>
+      </Card>
 
       <div className="grid gap-6 lg:grid-cols-3">
         <Card className="p-5">
@@ -69,7 +112,7 @@ export default function DisbursementsPage() {
             <thead className="bg-slate-50 uppercase text-slate-500">
               <tr>
                 <th className="px-4 py-3">{dict.applicant.ackRef}</th>
-                <th className="px-4 py-3">Component</th>
+                <th className="px-4 py-3">{locale === "hi" ? "घटक" : "Component"}</th>
                 <th className="px-4 py-3">{dict.common.amount}</th>
                 <th className="px-4 py-3">UTR (Demo)</th>
                 <th className="px-4 py-3">{dict.common.date}</th>
