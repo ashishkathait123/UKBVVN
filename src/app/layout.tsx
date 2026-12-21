@@ -3,7 +3,7 @@ import { Toaster } from "sonner";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "UKBVVN Portal — Prototype (Bilingual hi/en)",
+  title: "उत्तराखण्ड बहुउद्देशीय वित्त एवं विकास निगम",
   description:
     "Frontend prototype of the UKBVVN Integrated Loan, Scheme, Training & Beneficiary Management Portal.",
   icons: {
